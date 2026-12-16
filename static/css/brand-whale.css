@@ -1,14 +1,18 @@
+/* DSH 风格自适应鲸鱼：深色主题白色、浅色主题深墨色；字标同色，两个主题都清晰可见 */
+:root { --ds-brand-ink: #16181d; }
+[data-ds-dark-theme] { --ds-brand-ink: #ffffff; }
+
 /* DeepSeek 品牌标识：铺在打包产物旁，不改动 main.js */
-/* 鲸鱼图形：收起态左上角、欢迎语（入场 + 低频摆尾 idle + hover 活跃动画） */
+/* 鲸鱼图形：采用 DSH 同款剪影，通过 mask 渲染为当前主题品牌色（入场 + 低频摆尾 idle + hover 活跃动画） */
 .collapsed-ac14ac::before,
 .greeting-_1f155::before {
   content: "";
   display: inline-block;
   flex-shrink: 0;
-  background-image: url("../media/deepseek-whale.svg");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
+  background-color: var(--ds-brand-ink, #16181d);
+  -webkit-mask: url("../media/dsh-whale.svg") center / contain no-repeat;
+  mask: url("../media/dsh-whale.svg") center / contain no-repeat;
+  transition: background-color .2s ease;
   transform-origin: 50% 68%;
   animation: ds-whale-in .72s cubic-bezier(.34, 1.56, .64, 1) both, ds-whale-idle 5.4s ease-in-out .9s infinite;
 }
@@ -19,7 +23,7 @@
   animation: ds-sider-in .28s cubic-bezier(.22, .8, .24, 1);
 }
 
-/* 展开态侧栏标题：官方风格蓝色鲸鱼 + deepseek 字标（分开两层，鲸鱼可独立做动画）。
+/* 展开态侧栏标题：DSH 同款自适应 whale + deepseek 字标（分开两层，鲸鱼可独立做动画）。
    原文字保留在 DOM 里，font-size:0 只做视觉隐藏，读屏仍能读到 DeepSeek with API */
 .appName-ac14ac {
   font-size: 0;
@@ -33,7 +37,10 @@
   margin-right: 9px;
   width: 30px;
   height: 30px;
-  background: url("../media/deepseek-whale.svg") center / contain no-repeat;
+  background-color: var(--ds-brand-ink, #16181d);
+  -webkit-mask: url("../media/dsh-whale.svg") center / contain no-repeat;
+  mask: url("../media/dsh-whale.svg") center / contain no-repeat;
+  transition: background-color .2s ease;
   transform-origin: 50% 68%;
   animation: ds-whale-in .72s cubic-bezier(.34, 1.56, .64, 1) both, ds-whale-idle 5.4s ease-in-out .9s infinite;
 }
@@ -44,7 +51,10 @@
   vertical-align: middle;
   width: 122px;
   height: 24px;
-  background: url("../media/deepseek-wordmark-text.svg") left center / contain no-repeat;
+  background-color: var(--ds-brand-ink, #16181d);
+  -webkit-mask: url("../media/deepseek-wordmark-text.svg") left center / contain no-repeat;
+  mask: url("../media/deepseek-wordmark-text.svg") left center / contain no-repeat;
+  transition: background-color .2s ease;
   animation: ds-wordmark-in .48s cubic-bezier(.22, .8, .24, 1) .08s both;
 }
 
@@ -80,7 +90,7 @@
   }
 }
 
-/* 深色主题与官方 chat.deepseek.com 保持一致：使用蓝色鲸鱼与蓝色字标，不做白色反转 */
+/* 深色主题通过 [data-ds-dark-theme] 将品牌墨色切换为纯白 #ffffff；浅色主题保持深墨色 #16181d */
 
 /* ---- 动画关键帧 ---- */
 @keyframes ds-whale-in {
