@@ -182,3 +182,27 @@ body:has([class^="view-"]) .ds-credit {
   color: var(--dsw-alias-brand-primary, #4d6bfe);
   border-bottom-color: currentColor;
 }
+
+/* ===== 欢迎页背景：官方 DSH「跃起鲸鱼」点阵/代码动画（画布由 hero-whale.js 管理） ===== */
+.content-_9fdf5 { isolation: isolate; }
+.ds-hero-whale {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: .18;
+  color: #6b6c72;
+  filter: grayscale(1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --home-whale-code-ink: #1a1a1c;
+}
+[data-ds-dark-theme] .ds-hero-whale {
+  color: #b4b5ba;
+  --home-whale-code-ink: #f9fafb;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-hero-whale { display: none !important; }
+}
