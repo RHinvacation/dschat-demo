@@ -16,8 +16,8 @@
   width: 300px;
 }
 
-/* 展开态侧栏标题：28px 鲸鱼（与收起态同尺寸）+ 字标文字 + WITH API 徽标。
-   原文字保留在 DOM 里（font-size:0 只做视觉隐藏），读屏仍能读到 DeepSeek with API */
+/* 展开态侧栏标题：官方风格蓝色鲸鱼 + deepseek 字标（不再附外框徽标）。
+   原文字保留在 DOM 里，font-size:0 只做视觉隐藏，读屏仍能读到 DeepSeek with API */
 .appName-ac14ac {
   font-size: 0;
 }
@@ -27,34 +27,19 @@
   display: inline-block;
   vertical-align: middle;
   margin-right: 6px;
-  width: 138px;
-  height: 28px;
+  width: 164px;
+  height: 30px;
   background-image: url("../media/deepseek-whale.svg"), url("../media/deepseek-wordmark-text.svg");
-  background-position: 0 center, 36px center;
-  background-size: 28px 28px, auto 20px;
+  background-position: 0 center, 39px center;
+  background-size: 30px 30px, auto 24px;
   background-repeat: no-repeat;
 }
 
-.appName-ac14ac::after {
-  content: "WITH API";
-  display: inline-block;
-  vertical-align: middle;
-  box-sizing: border-box;
-  padding: 3px 6px 2px;
-  border: 1.5px solid currentColor;
-  border-radius: 5px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  color: #3964fe;
-}
 
 /* 收起态左上角：鲸鱼在按钮胶囊左侧 */
 .collapsed-ac14ac::before {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   margin-right: -4px;
 }
 
@@ -73,19 +58,7 @@
   }
 }
 
-/* 深色主题：所有鲸鱼与字标统一转白 */
-[data-ds-dark-theme] .collapsed-ac14ac::before,
-[data-ds-dark-theme] .greeting-_1f155::before {
-  background-image: url("../media/deepseek-whale-dark.svg");
-}
-
-[data-ds-dark-theme] .appName-ac14ac::before {
-  background-image: url("../media/deepseek-whale-dark.svg"), url("../media/deepseek-wordmark-text-dark.svg");
-}
-
-[data-ds-dark-theme] .appName-ac14ac::after {
-  color: #ffffff;
-}
+/* 深色主题与官方 chat.deepseek.com 保持一致：使用蓝色鲸鱼与蓝色字标，不做白色反转 */
 
 /* 页脚署名：仅在新对话（欢迎页）显示，会话页底部被输入框与提示占用 */
 .ds-credit {
