@@ -84,8 +84,9 @@
   document.addEventListener('click', function (e) {
     var target = e.target && e.target.closest ? e.target.closest('button, [role="button"], a') : null;
     if (!target) return;
-    var label = (target.innerText || target.textContent || '').trim();
-    if (!/开启新对话|新建对话|New chat/i.test(label)) return;
+    var label = ((target.innerText || target.textContent || '') + ' ' + (target.getAttribute('aria-label') || '') + ' ' + (target.getAttribute('title') || '')).trim();
+    var cls = typeof target.className === 'string' ? target.className : '';
+    if (!/开启新对话|新建对话|New chat/i.test(label) && !/newChat/i.test(cls)) return;
     pendingNew = true;
     setTimeout(function () { if (pendingNew) scan(true); }, 120);
     setTimeout(function () { scan(false); }, 360);
