@@ -1,5 +1,5 @@
 /* DeepSeek 品牌标识：铺在打包产物旁，不改动 main.js */
-/* 鲸鱼图形：收起态左上角、欢迎语 */
+/* 鲸鱼图形：收起态左上角、欢迎语（入场 + 低频摆尾 idle + hover 活跃动画） */
 .collapsed-ac14ac::before,
 .greeting-_1f155::before {
   content: "";
@@ -9,34 +9,56 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+  transform-origin: 50% 68%;
+  animation: ds-whale-in .72s cubic-bezier(.34, 1.56, .64, 1) both, ds-whale-idle 5.4s ease-in-out .9s infinite;
 }
 
 /* 应用名换成字标后仍给侧栏留出余量（与移动端抽屉的 300px 一致） */
 .sider-ac14ac:not(.mobile-ac14ac) {
   width: 300px;
+  animation: ds-sider-in .28s cubic-bezier(.22, .8, .24, 1);
 }
 
-/* 展开态侧栏标题：官方风格蓝色鲸鱼 + deepseek 字标（不再附外框徽标）。
+/* 展开态侧栏标题：官方风格蓝色鲸鱼 + deepseek 字标（分开两层，鲸鱼可独立做动画）。
    原文字保留在 DOM 里，font-size:0 只做视觉隐藏，读屏仍能读到 DeepSeek with API */
 .appName-ac14ac {
   font-size: 0;
+  white-space: nowrap;
 }
 
 .appName-ac14ac::before {
   content: "";
   display: inline-block;
   vertical-align: middle;
-  margin-right: 6px;
-  width: 164px;
+  margin-right: 9px;
+  width: 30px;
   height: 30px;
-  background-image: url("../media/deepseek-whale.svg"), url("../media/deepseek-wordmark-text.svg");
-  background-position: 0 center, 39px center;
-  background-size: 30px 30px, auto 24px;
-  background-repeat: no-repeat;
+  background: url("../media/deepseek-whale.svg") center / contain no-repeat;
+  transform-origin: 50% 68%;
+  animation: ds-whale-in .72s cubic-bezier(.34, 1.56, .64, 1) both, ds-whale-idle 5.4s ease-in-out .9s infinite;
 }
 
+.appName-ac14ac::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 122px;
+  height: 24px;
+  background: url("../media/deepseek-wordmark-text.svg") left center / contain no-repeat;
+  animation: ds-wordmark-in .48s cubic-bezier(.22, .8, .24, 1) .08s both;
+}
 
-/* 收起态左上角：鲸鱼在按钮胶囊左侧 */
+/* 鼠标悬停品牌区：鲸鱼摆尾跃动一下 */
+.appName-ac14ac:hover::before,
+.collapsed-ac14ac:hover::before,
+.greeting-_1f155:hover::before {
+  animation: ds-whale-hop .72s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+/* 收起态左上角：鲸鱼 + 按钮胶囊整体平滑入场 */
+.collapsed-ac14ac {
+  animation: ds-collapsed-in .24s ease-out;
+}
 .collapsed-ac14ac::before {
   width: 30px;
   height: 30px;
@@ -59,6 +81,50 @@
 }
 
 /* 深色主题与官方 chat.deepseek.com 保持一致：使用蓝色鲸鱼与蓝色字标，不做白色反转 */
+
+/* ---- 动画关键帧 ---- */
+@keyframes ds-whale-in {
+  0% { opacity: 0; transform: translateY(-7px) scale(.62) rotate(-12deg); }
+  58% { opacity: 1; transform: translateY(1px) scale(1.07) rotate(3deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes ds-whale-idle {
+  0%, 68%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  74% { transform: translateY(-2px) rotate(-5deg) scale(1.04); }
+  80% { transform: translateY(-1px) rotate(4deg) scale(1.03); }
+  86% { transform: translateY(-2px) rotate(-3deg) scale(1.02); }
+  92% { transform: translateY(0) rotate(1deg) scale(1); }
+}
+@keyframes ds-whale-hop {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  18% { transform: translate(-2px, -3px) rotate(-9deg) scale(1.1); }
+  36% { transform: translate(2px, -2px) rotate(8deg) scale(1.12); }
+  55% { transform: translate(-1px, -1px) rotate(-6deg) scale(1.07); }
+  75% { transform: translate(1px, 0) rotate(3deg) scale(1.03); }
+}
+@keyframes ds-wordmark-in {
+  from { opacity: 0; transform: translateX(-7px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ds-sider-in {
+  from { opacity: .55; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ds-collapsed-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sider-ac14ac:not(.mobile-ac14ac),
+  .collapsed-ac14ac,
+  .collapsed-ac14ac::before,
+  .greeting-_1f155::before,
+  .appName-ac14ac::before,
+  .appName-ac14ac::after {
+    animation: none !important;
+  }
+}
 
 /* 页脚署名：仅在新对话（欢迎页）显示，会话页底部被输入框与提示占用 */
 .ds-credit {
